@@ -1,0 +1,4 @@
+ALTER TABLE users ADD COLUMN allergens TEXT[] NOT NULL DEFAULT '{}';
+
+DROP TABLE IF EXISTS user_allergens;
+DROP TABLE IF EXISTS allergens;

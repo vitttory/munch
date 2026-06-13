@@ -1,0 +1,119 @@
+name: munch
+description: "Munch is a food discovery app that helps you find the best food near you."
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Navigation
+  auto_route: ^9.2.2
+
+  # Models
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # Networking
+  dio: ^5.7.0
+
+  # Sharing
+  share_plus: ^10.0.2
+
+  # Barcode
+  mobile_scanner: ^7.2.0
+  google_mlkit_text_recognition: ^0.15.0
+  image_picker: ^1.1.2
+
+  # Haptic
+  vibration: ^3.1.8
+
+  # Logging
+  logger: ^2.6.2
+
+  # UI
+  flutter_svg: ^2.0.17
+  shimmer: ^3.0.0
+  google_fonts: ^6.2.1
+  flutter_card_swiper: ^2.0.1
+  fl_chart: ^0.69.0
+  flutter_slidable: ^3.1.2
+
+  # Localization
+  easy_localization: ^3.0.8
+  shared_preferences: ^2.5.3
+  flutter_localizations:
+    sdk: flutter
+  firebase_core: ^4.9.0
+  rxdart: ^0.28.0
+  google_sign_in: ^7.2.0
+  flutter_secure_storage: ^10.2.0
+
+  collection: any
+  flutter_native_splash: ^2.4.7
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_launcher_icons: ^0.14.3
+  lint: ^2.8.0
+  riverpod_generator: ^2.6.2
+  build_runner: ^2.4.13
+  auto_route_generator: ^9.0.0
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/translations/
+    - assets/categories/
+    - assets/branding/
+
+# Generated via: nx run munch:gen-splash
+flutter_native_splash:
+  color: "#121212"
+  image: assets/branding/app_icon.png
+  android_12:
+    color: "#121212"
+    image: assets/branding/app_icon.png
+  ios: true
+  android: true
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package

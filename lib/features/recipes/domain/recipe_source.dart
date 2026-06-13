@@ -1,0 +1,4 @@
+enum RecipeSource {
+  ai,
+  manual,
+}

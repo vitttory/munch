@@ -1,0 +1,158 @@
+{
+  "$schema": "./node_modules/nx/schemas/project-schema.json",
+  "name": "munch",
+  "projectType": "application",
+  "sourceRoot": "lib",
+  "tags": [],
+  "targets": {
+    "analyze": {
+      "dependsOn": ["gen", "gen-i18n"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm flutter analyze --no-fatal-infos",
+        "cwd": "."
+      }
+    },
+    "apply-fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm dart fix --apply",
+        "cwd": "."
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm flutter clean",
+        "cwd": "."
+      }
+    },
+    "format": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm dart format lib test",
+        "cwd": "."
+      }
+    },
+    "gen": {
+      "dependsOn": ["get"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm dart run build_runner build",
+        "cwd": "."
+      }
+    },
+    "gen-delete-conflicting-outputs": {
+      "dependsOn": ["get"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm dart run build_runner build -d",
+        "cwd": "."
+      }
+    },
+    "gen-i18n": {
+      "dependsOn": ["get"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm dart run easy_localization:generate -S assets/translations -f keys -O lib/generated -o locale_keys.g.dart",
+        "cwd": "."
+      }
+    },
+    "gen-icon": {
+      "dependsOn": ["get"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm dart run flutter_launcher_icons -f flutter_launcher_icons.yaml",
+        "cwd": "."
+      }
+    },
+    "gen-splash": {
+      "dependsOn": ["get"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm dart run flutter_native_splash:create",
+        "cwd": "."
+      }
+    },
+    "get": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm flutter pub get",
+        "cwd": "."
+      }
+    },
+    "get-clean": {
+      "dependsOn": ["clean"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm flutter pub get",
+        "cwd": "."
+      }
+    },
+    "doctor": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm flutter doctor",
+        "cwd": "."
+      }
+    },
+    "serve": {
+      "dependsOn": ["gen", "gen-i18n"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm flutter run",
+        "cwd": "."
+      }
+    },
+    "test": {
+      "dependsOn": ["gen", "gen-i18n"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "fvm flutter test",
+        "cwd": "."
+      }
+    },
+    "backend-up": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose --env-file backend/.env up --build -d",
+        "cwd": "."
+      }
+    },
+    "backend-down": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose down",
+        "cwd": "."
+      }
+    },
+    "backend-logs": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose logs -f api",
+        "cwd": "."
+      }
+    },
+    "backend-ps": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose ps",
+        "cwd": "."
+      }
+    },
+    "backend-health": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "curl -sf http://localhost:8080/healthz && curl -sf http://localhost:8080/readyz && echo ok",
+        "cwd": "."
+      }
+    },
+    "backend-reset-db": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose --env-file backend/.env down -v && docker compose --env-file backend/.env up --build -d",
+        "cwd": "."
+      }
+    }
+  }
+}

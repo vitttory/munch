@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Munch (Debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Munch (Release)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "release"
+    },
+    {
+      "name": "Munch (iPhone Release · local API)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "release",
+      "deviceId": "00008120-00122D912613C01E",
+      "toolArgs": [
+        "--dart-define=MUNCH_API_BASE_URL=http://192.168.1.93:8080"
+      ]
+    },
+    {
+      "name": "Munch (iPhone Debug · local API)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "00008120-00122D912613C01E",
+      "toolArgs": [
+        "--dart-define=MUNCH_API_BASE_URL=http://192.168.1.93:8080"
+      ]
+    }
+  ]
+}

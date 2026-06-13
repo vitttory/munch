@@ -1,0 +1,4 @@
+# Pin Go like FVM pins Flutter — install mise: https://mise.jdx.dev
+# Hook shell once: echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+[tools]
+go = "1.26.3"

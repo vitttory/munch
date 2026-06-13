@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nrwl/nx/master/packages/nx/schemas/nx-schema.json",
+  "defaultProject": "munch",
+  "tasksRunnerOptions": {
+    "default": {
+      "options": {
+        "useDaemonProcess": false
+      }
+    }
+  },
+  "targetDefaults": {
+    "get": {
+      "outputs": ["{projectRoot}/.dart_tool"],
+      "cache": false
+    },
+    "clean": {
+      "cache": false
+    },
+    "gen": {
+      "dependsOn": ["get"],
+      "cache": false
+    },
+    "gen-delete-conflicting-outputs": {
+      "dependsOn": ["get"],
+      "cache": false
+    },
+    "gen-i18n": {
+      "dependsOn": ["get"],
+      "cache": false
+    }
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
+    "sharedGlobals": []
+  },
+  "plugins": [],
+  "analytics": false
+}

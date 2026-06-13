@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "get", "type": "shell", "command": "fvm flutter pub get", "group": "build", "presentation": { "reveal": "silent" } },
+    { "label": "clean", "type": "shell", "command": "fvm flutter clean", "group": "build" },
+    { "label": "gen", "dependsOn": ["get"], "dependsOrder": "sequence", "type": "shell", "command": "fvm dart run build_runner build", "group": { "kind": "build", "isDefault": true } },
+    { "label": "gen-delete-conflicting-outputs", "dependsOn": ["get"], "dependsOrder": "sequence", "type": "shell", "command": "fvm dart run build_runner build -d", "group": "build" },
+    { "label": "gen-i18n", "dependsOn": ["get"], "dependsOrder": "sequence", "type": "shell", "command": "fvm dart run easy_localization:generate -S assets/translations -f keys -O lib/generated -o locale_keys.g.dart", "group": "build" },
+    { "label": "analyze", "dependsOn": ["gen", "gen-i18n"], "dependsOrder": "sequence", "type": "shell", "command": "fvm flutter analyze --no-fatal-infos" },
+    { "label": "serve", "dependsOn": ["gen", "gen-i18n"], "dependsOrder": "sequence", "type": "shell", "command": "fvm flutter run" },
+    { "label": "test", "dependsOn": ["gen", "gen-i18n"], "dependsOrder": "sequence", "type": "shell", "command": "fvm flutter test" },
+    { "label": "backend-up", "type": "shell", "command": "docker compose --env-file backend/.env up --build -d", "group": "build" },
+    { "label": "backend-down", "type": "shell", "command": "docker compose down", "group": "build" },
+    { "label": "backend-logs", "type": "shell", "command": "docker compose logs -f api", "group": "none" },
+    { "label": "backend-health", "type": "shell", "command": "curl -sf http://localhost:8080/healthz && echo", "group": "test" }
+  ]
+}
